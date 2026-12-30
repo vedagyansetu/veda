@@ -95,7 +95,7 @@ function renderProjects(filter = 'All') {
   $('#projects-grid').innerHTML = shown.map(x => `
     <article class="project-card">
       <img
-        src="${esc(x.image || '/images/veda/general/og-cover.webp')}"
+        src="${esc(x.image || '/veda/images/general/og-cover.webp')}"
         alt="${esc(x.title)} project illustration"
         loading="lazy"
         width="900"
