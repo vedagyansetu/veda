@@ -11,7 +11,7 @@
       ]
     },
     {
-      "source": "/images/(.*)",
+      "source": "/images/veda/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

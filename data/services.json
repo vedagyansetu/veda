@@ -4,7 +4,7 @@
       "id": "service-1",
       "name": "Research Paper Enhancement",
       "description": "Support for clearer, more consistent research communication, including language refinement, technical clarity and manuscript formatting.",
-      "image": "/images/services/research-paper.webp",
+      "image": "/images/veda/services/research-paper.webp",
       "visible": true,
       "features": [
         "Academic proofreading and language refinement",
@@ -17,7 +17,7 @@
       "id": "service-2",
       "name": "AI & Machine Learning Development",
       "description": "Design and implementation support for practical AI and machine learning workflows, from experimentation to deployable prototypes.",
-      "image": "/images/services/ai-ml.webp",
+      "image": "/images/veda/services/ai-ml.webp",
       "visible": true,
       "features": [
         "Model development and evaluation",
@@ -30,7 +30,7 @@
       "id": "service-3",
       "name": "Python & Software Development",
       "description": "Build and improve software components, automation tools and web applications using maintainable engineering practices.",
-      "image": "/images/services/software.webp",
+      "image": "/images/veda/services/software.webp",
       "visible": true,
       "features": [
         "Python application development",
@@ -43,7 +43,7 @@
       "id": "service-4",
       "name": "Research Coding & Technical Implementation",
       "description": "Translate research methods into reproducible code, experiments and technical implementations with appropriate attribution.",
-      "image": "/images/services/research-code.webp",
+      "image": "/images/veda/services/research-code.webp",
       "visible": true,
       "features": [
         "Algorithm implementation",
@@ -56,7 +56,7 @@
       "id": "service-5",
       "name": "Data Analysis & Statistics",
       "description": "Turn datasets into understandable findings through structured preprocessing, exploratory analysis and statistical reporting.",
-      "image": "/images/services/data-analysis.webp",
+      "image": "/images/veda/services/data-analysis.webp",
       "visible": true,
       "features": [
         "Data cleaning and preprocessing",
@@ -69,7 +69,7 @@
       "id": "service-6",
       "name": "Similarity & Originality Review",
       "description": "Support responsible manuscript review with similarity-report interpretation and citation consistency checks.",
-      "image": "/images/services/review.webp",
+      "image": "/images/veda/services/review.webp",
       "visible": true,
       "features": [
         "Similarity report interpretation",
