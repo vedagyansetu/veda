@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://vedagyansetu.vercel.app/sitemap.xml

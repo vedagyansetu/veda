@@ -1,0 +1,1 @@
+Static website. No build command required. Vercel output directory: . (repository root). See README.md for complete setup.

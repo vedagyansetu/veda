@@ -1,0 +1,82 @@
+{
+  "items": [
+    {
+      "id": "service-1",
+      "name": "Research Paper Enhancement",
+      "description": "Support for clearer, more consistent research communication, including language refinement, technical clarity and manuscript formatting.",
+      "image": "/images/services/research-paper.webp",
+      "visible": true,
+      "features": [
+        "Academic proofreading and language refinement",
+        "Technical clarity and structure review",
+        "Manuscript and reference formatting"
+      ],
+      "slug": "research-paper-enhancement"
+    },
+    {
+      "id": "service-2",
+      "name": "AI & Machine Learning Development",
+      "description": "Design and implementation support for practical AI and machine learning workflows, from experimentation to deployable prototypes.",
+      "image": "/images/services/ai-ml.webp",
+      "visible": true,
+      "features": [
+        "Model development and evaluation",
+        "Computer vision and NLP prototypes",
+        "Inference APIs and deployment support"
+      ],
+      "slug": "ai-and-machine-learning-development"
+    },
+    {
+      "id": "service-3",
+      "name": "Python & Software Development",
+      "description": "Build and improve software components, automation tools and web applications using maintainable engineering practices.",
+      "image": "/images/services/software.webp",
+      "visible": true,
+      "features": [
+        "Python application development",
+        "Backend APIs and integrations",
+        "Automation and testing"
+      ],
+      "slug": "python-and-software-development"
+    },
+    {
+      "id": "service-4",
+      "name": "Research Coding & Technical Implementation",
+      "description": "Translate research methods into reproducible code, experiments and technical implementations with appropriate attribution.",
+      "image": "/images/services/research-code.webp",
+      "visible": true,
+      "features": [
+        "Algorithm implementation",
+        "Experiment reproduction and debugging",
+        "Technical documentation"
+      ],
+      "slug": "research-coding-and-technical-implementation"
+    },
+    {
+      "id": "service-5",
+      "name": "Data Analysis & Statistics",
+      "description": "Turn datasets into understandable findings through structured preprocessing, exploratory analysis and statistical reporting.",
+      "image": "/images/services/data-analysis.webp",
+      "visible": true,
+      "features": [
+        "Data cleaning and preprocessing",
+        "Exploratory data analysis",
+        "Statistical analysis and visualization"
+      ],
+      "slug": "data-analysis-and-statistics"
+    },
+    {
+      "id": "service-6",
+      "name": "Similarity & Originality Review",
+      "description": "Support responsible manuscript review with similarity-report interpretation and citation consistency checks.",
+      "image": "/images/services/review.webp",
+      "visible": true,
+      "features": [
+        "Similarity report interpretation",
+        "Citation and reference consistency",
+        "Responsible academic writing guidance"
+      ],
+      "slug": "similarity-and-originality-review"
+    }
+  ]
+}

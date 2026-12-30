@@ -1,0 +1,9 @@
+{
+  "name": "VedaGyanSetu Research Solutions",
+  "short_name": "VedaGyanSetu",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07142d",
+  "theme_color": "#07142d",
+  "icons": [{"src":"/favicon.webp","sizes":"any","type":"image/svg+xml"}]
+}

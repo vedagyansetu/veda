@@ -1,0 +1,82 @@
+{
+  "items": [
+    {
+      "id": "vision-inspection",
+      "title": "Automated Visual Inspection Pipeline",
+      "category": "Artificial Intelligence",
+      "type": "demonstration",
+      "visible": true,
+      "description": "A demonstration pipeline using computer vision concepts to illustrate visual inspection, object segmentation and confidence-based inference.",
+      "technologies": [
+        "Python",
+        "PyTorch",
+        "OpenCV",
+        "FastAPI"
+      ],
+      "image": "/images/projects/visual-inspection.webp",
+      "disclaimer": "Demonstration project. Not presented as a client engagement."
+    },
+    {
+      "id": "literature-clustering",
+      "title": "Semantic Literature Clustering Engine",
+      "category": "Machine Learning",
+      "type": "demonstration",
+      "visible": true,
+      "description": "A demonstration of transformer-based text representations and clustering to explore themes across scientific abstracts.",
+      "technologies": [
+        "Python",
+        "Transformers",
+        "Embeddings",
+        "Clustering"
+      ],
+      "image": "/images/projects/literature-clustering.webp",
+      "disclaimer": "Demonstration project. Not presented as a client engagement."
+    },
+    {
+      "id": "research-workflow",
+      "title": "Research Workflow & API Platform",
+      "category": "Software Development",
+      "type": "demonstration",
+      "visible": true,
+      "description": "A sample architecture for experiment tracking, dataset metadata and role-aware research workflow management.",
+      "technologies": [
+        "Django",
+        "PostgreSQL",
+        "REST API"
+      ],
+      "image": "/images/projects/research-workflow.webp",
+      "disclaimer": "Demonstration project. Not presented as a client engagement."
+    },
+    {
+      "id": "benchmark-reproduction",
+      "title": "Benchmark Algorithm Reproduction",
+      "category": "Research Implementation",
+      "type": "demonstration",
+      "visible": true,
+      "description": "A reference implementation concept for published optimization methods, supported by tests and experiment documentation.",
+      "technologies": [
+        "Python",
+        "NumPy",
+        "Testing"
+      ],
+      "image": "/images/projects/benchmark.webp",
+      "disclaimer": "Demonstration project. Not presented as a client engagement."
+    },
+    {
+      "id": "analytics-suite",
+      "title": "Multivariate Exploratory Analytics Suite",
+      "category": "Data Science",
+      "type": "demonstration",
+      "visible": true,
+      "description": "A sample analytics workflow covering data preparation, outlier exploration, statistical testing and reporting.",
+      "technologies": [
+        "Python",
+        "Pandas",
+        "Plotly",
+        "Statistics"
+      ],
+      "image": "/images/projects/analytics.webp",
+      "disclaimer": "Demonstration project. Not presented as a client engagement."
+    }
+  ]
+}
