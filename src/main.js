@@ -477,8 +477,7 @@ function ensureSuccessPopup() {
       <p id="vgs-success-message">
         Your enquiry form has been submitted. Our team will review your requirements.
         If you do not receive an acknowledgement email, please contact us directly
-        using the email or WhatsApp options below. This on-screen message does not
-        confirm that the email or spreadsheet has received your enquiry.
+        using the email or WhatsApp options below.
       </p>
       <p class="vgs-success-reference" id="vgs-success-reference" hidden></p>
       <div class="vgs-popup-contact">
