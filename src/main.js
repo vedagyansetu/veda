@@ -17,7 +17,12 @@ const SITE_BASE = (() => {
   return '';
 })();
 
-const sitePath = path => `${SITE_BASE}/${String(path || '').replace(/^\/+/, '')}`;
+const sitePath = path => {
+  let clean = String(path || '').trim().replace(/^\/+/, '');
+  // Avoid paths such as /veda/veda/images/... when JSON already contains the base.
+  clean = clean.replace(/^(?:veda|home_new)\//, '');
+  return `${SITE_BASE}/${clean}`;
+};
 
 const readJson = async name => {
   const r = await fetch(sitePath(`data/${name}.json`));
@@ -59,7 +64,7 @@ function renderServices() {
 
   $('#services-grid').innerHTML = items.map(x => `
     <article class="service-card">
-      <img src="${esc(x.image)}" alt="" loading="lazy" width="64" height="64">
+      <img src="${esc(assetPath(x.image))}" alt="" loading="lazy" width="64" height="64">
       <h3>${esc(x.name)}</h3>
       <p>${esc(x.description)}</p>
       <ul>
@@ -104,7 +109,7 @@ function renderProjects(filter = 'All') {
   $('#projects-grid').innerHTML = shown.map(x => `
     <article class="project-card">
       <img
-        src="${esc(sitePath(x.image || 'images/general/og-cover.webp'))}"
+        src="${esc(assetPath(x.image || 'images/general/og-cover.webp'))}"
         alt="${esc(x.title)} project illustration"
         loading="lazy"
         width="900"
@@ -248,7 +253,7 @@ function populateCompany() {
   const phone = String(company.phone || '').trim();
   const whatsapp = String(company.whatsapp || '').trim();
   const phoneDigits = phone.replace(/[^\\d+]/g, '');
-  const whatsappDigits = whatsapp.replace(/\\D/g, '');
+  const whatsappDigits = whatsapp.replace(/\D/g, '');
 
   // Add links beside the email automatically; no HTML change is required.
   let contactLinks = $('#company-contact-links');
