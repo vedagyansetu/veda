@@ -24,6 +24,9 @@ const sitePath = path => {
   return `${SITE_BASE}/${clean}`;
 };
 
+// Used by service/project cards for images as well as JSON content paths.
+const assetPath = path => sitePath(path);
+
 const readJson = async name => {
   const r = await fetch(sitePath(`data/${name}.json`));
   if (!r.ok) throw new Error(`Unable to load ${name}.json`);
