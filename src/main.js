@@ -193,6 +193,7 @@ function buildStructuredData() {
         url: base,
         description: company.description,
         email: company.email,
+        telephone: company.phone || undefined,
         logo: `${base}/images/logo/logo.webp`,
         areaServed: [
           { "@type": "Country", name: "India" },
@@ -229,8 +230,48 @@ function populateCompany() {
   setText('#company-vision', company.vision);
 
   const a = $('#contact-email');
-  a.textContent = company.email;
-  a.href = `mailto:${company.email}`;
+  if (a) {
+    a.textContent = company.email || '';
+    a.href = company.email ? `mailto:${company.email}` : '#';
+  }
+
+  // Phone and WhatsApp are read from data/company.json.
+  const phone = String(company.phone || '').trim();
+  const whatsapp = String(company.whatsapp || '').trim();
+  const phoneDigits = phone.replace(/[^\d+]/g, '');
+  const whatsappDigits = whatsapp.replace(/\D/g, '');
+
+  // Add links beside the email automatically; no HTML change is required.
+  let contactLinks = $('#company-contact-links');
+  if (!contactLinks && a?.parentElement) {
+    contactLinks = document.createElement('div');
+    contactLinks.id = 'company-contact-links';
+    contactLinks.className = 'company-contact-links';
+    a.insertAdjacentElement('afterend', contactLinks);
+  }
+
+  if (contactLinks) {
+    contactLinks.innerHTML = '';
+
+    if (phone) {
+      const phoneLink = document.createElement('a');
+      phoneLink.id = 'contact-phone';
+      phoneLink.href = `tel:${phoneDigits}`;
+      phoneLink.textContent = phone;
+      phoneLink.setAttribute('aria-label', `Call ${phone}`);
+      contactLinks.appendChild(phoneLink);
+    }
+
+    if (whatsappDigits) {
+      const whatsappLink = document.createElement('a');
+      whatsappLink.id = 'contact-whatsapp';
+      whatsappLink.href = `https://wa.me/${whatsappDigits}`;
+      whatsappLink.textContent = 'Chat on WhatsApp';
+      whatsappLink.target = '_blank';
+      whatsappLink.rel = 'noopener noreferrer';
+      contactLinks.appendChild(whatsappLink);
+    }
+  }
 
   document.title = company.seo?.title || company.name;
 
@@ -341,6 +382,118 @@ function setupDetailModal() {
   });
 }
 
+/* FORM SUCCESS POPUP */
+
+function ensureSuccessPopup() {
+  let modal = $('#vgs-success-modal');
+  if (modal) return modal;
+
+  if (!$('#vgs-success-popup-styles')) {
+    const style = document.createElement('style');
+    style.id = 'vgs-success-popup-styles';
+    style.textContent = `
+      #vgs-success-modal[hidden] { display: none !important; }
+      #vgs-success-modal {
+        position: fixed; inset: 0; z-index: 2000;
+        display: grid; place-items: center; padding: 22px;
+        background: rgba(4, 12, 30, .76); backdrop-filter: blur(7px);
+      }
+      #vgs-success-modal .vgs-success-card {
+        position: relative; width: min(440px, 100%);
+        padding: 38px 30px 30px; text-align: center;
+        color: #14264b; background: #fff;
+        border: 1px solid rgba(217,165,46,.45); border-radius: 22px;
+        box-shadow: 0 28px 90px rgba(0,0,0,.32);
+        animation: vgsPopupIn .22s ease-out;
+      }
+      #vgs-success-modal .vgs-success-icon {
+        display: grid; place-items: center; width: 66px; height: 66px;
+        margin: 0 auto 18px; border-radius: 50%;
+        color: #16834a; background: #e8f6ee;
+        font-size: 34px; font-weight: 800;
+      }
+      #vgs-success-modal h2 {
+        margin: 0 0 12px; color: #14264b;
+        font-size: clamp(24px, 5vw, 30px);
+      }
+      #vgs-success-modal p {
+        margin: 0; color: #5d6b82; line-height: 1.7; font-size: 15px;
+      }
+      #vgs-success-modal .vgs-success-reference {
+        margin-top: 14px; color: #9a7015; font-weight: 700;
+      }
+      #vgs-success-modal .vgs-success-close {
+        margin-top: 24px; min-width: 135px; padding: 12px 25px;
+        border: 0; border-radius: 9px; cursor: pointer;
+        color: #fff; background: #14264b; font-weight: 700;
+      }
+      #vgs-success-modal .vgs-success-close:hover { background: #203b6b; }
+      @keyframes vgsPopupIn {
+        from { opacity: 0; transform: translateY(10px) scale(.98); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #vgs-success-modal .vgs-success-card { animation: none; }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  modal = document.createElement('div');
+  modal.id = 'vgs-success-modal';
+  modal.hidden = true;
+  modal.setAttribute('role', 'dialog');
+  modal.setAttribute('aria-modal', 'true');
+  modal.setAttribute('aria-labelledby', 'vgs-success-title');
+  modal.innerHTML = `
+    <div class="vgs-success-card" role="document">
+      <div class="vgs-success-icon" aria-hidden="true">✓</div>
+      <h2 id="vgs-success-title">Enquiry Submitted!</h2>
+      <p id="vgs-success-message">
+        Thank you for contacting VedaGyanSetu Research Solutions.
+        Our team will review your requirements and contact you soon.
+      </p>
+      <p class="vgs-success-reference" id="vgs-success-reference" hidden></p>
+      <button class="vgs-success-close" type="button">Close</button>
+    </div>
+  `;
+  document.body.appendChild(modal);
+
+  const close = () => {
+    modal.hidden = true;
+    document.body.classList.remove('no-scroll');
+  };
+
+  modal.querySelector('.vgs-success-close').addEventListener('click', close);
+
+  modal.addEventListener('click', event => {
+    if (event.target === modal) close();
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !modal.hidden) close();
+  });
+
+  return modal;
+}
+
+function showSuccessPopup(reference) {
+  const modal = ensureSuccessPopup();
+  const ref = modal.querySelector('#vgs-success-reference');
+
+  if (reference) {
+    ref.textContent = `Your enquiry reference: ${reference}`;
+    ref.hidden = false;
+  } else {
+    ref.textContent = '';
+    ref.hidden = true;
+  }
+
+  modal.hidden = false;
+  document.body.classList.add('no-scroll');
+  modal.querySelector('.vgs-success-close').focus();
+}
+
 /* CONTACT FORM */
 
 function setupForm() {
@@ -432,10 +585,11 @@ function setupForm() {
       form.reset();
 
       status.textContent = reference
-        ? `Thank you. Your enquiry reference is ${reference}. We will contact you soon.`
-        : 'Thank you. Your enquiry has been submitted. We will contact you soon.';
+        ? `Enquiry received. Reference: ${reference}.`
+        : 'Enquiry received. We will contact you soon.';
 
       status.classList.add('success');
+      showSuccessPopup(reference);
     };
 
     const showError = message => {
@@ -472,24 +626,10 @@ function setupForm() {
       document.body.appendChild(post);
       post.submit();
 
-      /*
-       * Fallback: Apps Script may process the request successfully
-       * even when the browser does not deliver its cross-origin
-       * postMessage response.
-       *
-       * This fallback is not independent proof that the enquiry
-       * was saved. Check the acknowledgement email if no reference
-       * number appears.
-       */
-      responseTimer = setTimeout(() => {
-        if (!settled) {
-          showSuccess('');
-        }
-      }, 5000);
-
+      // Never show success without a backend confirmation.
       timeout = setTimeout(() => {
         showError(
-          'The submission is taking longer than expected. Please check your email for an acknowledgement before submitting again.'
+          'We could not verify the submission response. Please check your email or contact us before submitting again.'
         );
       }, 30000);
 

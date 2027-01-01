@@ -1,3 +1,25 @@
 {
-  "items": []
+  "items": [
+    {
+      "id": "testimonial-001",
+      "name": "Client Name 1",
+      "role": "Research Scholar",
+      "quote": "The team provided structured technical guidance and helped us understand the implementation requirements of our research project.",
+      "visible": true
+    },
+    {
+      "id": "testimonial-002",
+      "name": "Client Name 2",
+      "role": "Academic Researcher",
+      "quote": "The data analysis support helped us organize our results and improve the clarity of our research findings.",
+      "visible": true
+    },
+    {
+      "id": "testimonial-003",
+      "name": "Client Name 3",
+      "role": "Project Collaborator",
+      "quote": "The development process was well organized, and the technical communication throughout the project was helpful.",
+      "visible": false
+    }
+  ]
 }
