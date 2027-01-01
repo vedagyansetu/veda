@@ -10,8 +10,17 @@ const esc = (v = '') =>
     "'": '&#39;'
   }[c]));
 
+const SITE_BASE = (() => {
+  const path = window.location.pathname;
+  if (path === '/veda' || path.startsWith('/veda/')) return '/veda';
+  if (path === '/home_new' || path.startsWith('/home_new/')) return '/home_new';
+  return '';
+})();
+
+const sitePath = path => `${SITE_BASE}/${String(path || '').replace(/^\/+/, '')}`;
+
 const readJson = async name => {
-  const r = await fetch(`/veda/data/${name}.json`);
+  const r = await fetch(sitePath(`data/${name}.json`));
   if (!r.ok) throw new Error(`Unable to load ${name}.json`);
   return r.json();
 };
@@ -95,7 +104,7 @@ function renderProjects(filter = 'All') {
   $('#projects-grid').innerHTML = shown.map(x => `
     <article class="project-card">
       <img
-        src="${esc(x.image || '/veda/images/general/og-cover.webp')}"
+        src="${esc(sitePath(x.image || 'images/general/og-cover.webp'))}"
         alt="${esc(x.title)} project illustration"
         loading="lazy"
         width="900"
@@ -194,7 +203,7 @@ function buildStructuredData() {
         description: company.description,
         email: company.email,
         telephone: company.phone || undefined,
-        logo: `${base}/images/logo/logo.webp`,
+        logo: `${base}${sitePath('images/logo/logo.webp')}`, 
         areaServed: [
           { "@type": "Country", name: "India" },
           { "@type": "Place", name: "International" }
@@ -238,8 +247,8 @@ function populateCompany() {
   // Phone and WhatsApp are read from data/company.json.
   const phone = String(company.phone || '').trim();
   const whatsapp = String(company.whatsapp || '').trim();
-  const phoneDigits = phone.replace(/[^\d+]/g, '');
-  const whatsappDigits = whatsapp.replace(/\D/g, '');
+  const phoneDigits = phone.replace(/[^\\d+]/g, '');
+  const whatsappDigits = whatsapp.replace(/\\D/g, '');
 
   // Add links beside the email automatically; no HTML change is required.
   let contactLinks = $('#company-contact-links');
@@ -252,7 +261,6 @@ function populateCompany() {
 
   if (contactLinks) {
     contactLinks.innerHTML = '';
-
     if (phone) {
       const phoneLink = document.createElement('a');
       phoneLink.id = 'contact-phone';
@@ -261,11 +269,11 @@ function populateCompany() {
       phoneLink.setAttribute('aria-label', `Call ${phone}`);
       contactLinks.appendChild(phoneLink);
     }
-
     if (whatsappDigits) {
       const whatsappLink = document.createElement('a');
+      const message = 'Hi, I found your contact number on the VedaGyanSetu website. I would like to discuss a project with your team. Please let me know how we can proceed.';
       whatsappLink.id = 'contact-whatsapp';
-      whatsappLink.href = `https://wa.me/${whatsappDigits}`;
+      whatsappLink.href = `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(message)}`;
       whatsappLink.textContent = 'Chat on WhatsApp';
       whatsappLink.target = '_blank';
       whatsappLink.rel = 'noopener noreferrer';
@@ -428,6 +436,15 @@ function ensureSuccessPopup() {
         color: #fff; background: #14264b; font-weight: 700;
       }
       #vgs-success-modal .vgs-success-close:hover { background: #203b6b; }
+      #vgs-success-modal .vgs-popup-contact {
+        display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:22px;
+      }
+      #vgs-success-modal .vgs-popup-contact a {
+        display:inline-flex; align-items:center; justify-content:center;
+        padding:11px 16px; border:1px solid #d9a52e; border-radius:9px;
+        color:#14264b; font-size:13px; font-weight:700; text-decoration:none;
+      }
+      #vgs-success-modal .vgs-popup-contact a:hover { background:#f3efe5; }
       @keyframes vgsPopupIn {
         from { opacity: 0; transform: translateY(10px) scale(.98); }
         to { opacity: 1; transform: translateY(0) scale(1); }
@@ -448,12 +465,18 @@ function ensureSuccessPopup() {
   modal.innerHTML = `
     <div class="vgs-success-card" role="document">
       <div class="vgs-success-icon" aria-hidden="true">✓</div>
-      <h2 id="vgs-success-title">Enquiry Submitted!</h2>
+      <h2 id="vgs-success-title">Thank You for Contacting Us!</h2>
       <p id="vgs-success-message">
-        Thank you for contacting VedaGyanSetu Research Solutions.
-        Our team will review your requirements and contact you soon.
+        Your enquiry form has been submitted. Our team will review your requirements.
+        If you do not receive an acknowledgement email, please contact us directly
+        using the email or WhatsApp options below. This on-screen message does not
+        confirm that the email or spreadsheet has received your enquiry.
       </p>
       <p class="vgs-success-reference" id="vgs-success-reference" hidden></p>
+      <div class="vgs-popup-contact">
+        <a id="vgs-popup-email" href="mailto:vedagyanseturesearchsolutions@gmail.com">Email Us</a>
+        <a id="vgs-popup-whatsapp" href="#" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+      </div>
       <button class="vgs-success-close" type="button">Close</button>
     </div>
   `;
@@ -463,13 +486,10 @@ function ensureSuccessPopup() {
     modal.hidden = true;
     document.body.classList.remove('no-scroll');
   };
-
   modal.querySelector('.vgs-success-close').addEventListener('click', close);
-
   modal.addEventListener('click', event => {
     if (event.target === modal) close();
   });
-
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && !modal.hidden) close();
   });
@@ -480,7 +500,18 @@ function ensureSuccessPopup() {
 function showSuccessPopup(reference) {
   const modal = ensureSuccessPopup();
   const ref = modal.querySelector('#vgs-success-reference');
-
+  const emailLink = modal.querySelector('#vgs-popup-email');
+  const whatsappLink = modal.querySelector('#vgs-popup-whatsapp');
+  const email = String(company?.email || 'vedagyanseturesearchsolutions@gmail.com').trim();
+  const whatsappDigits = String(company?.whatsapp || '').replace(/\D/g, '');
+  const message = 'Hi, I found your contact number on the VedaGyanSetu website. I would like to discuss a project with your team. Please let me know how we can proceed.';
+  emailLink.href = `mailto:${email}`;
+  if (whatsappDigits) {
+    whatsappLink.href = `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(message)}`;
+    whatsappLink.hidden = false;
+  } else {
+    whatsappLink.hidden = true;
+  }
   if (reference) {
     ref.textContent = `Your enquiry reference: ${reference}`;
     ref.hidden = false;
@@ -488,7 +519,6 @@ function showSuccessPopup(reference) {
     ref.textContent = '';
     ref.hidden = true;
   }
-
   modal.hidden = false;
   document.body.classList.add('no-scroll');
   modal.querySelector('.vgs-success-close').focus();
@@ -500,51 +530,35 @@ function setupForm() {
   const form = $('#contact-form');
   const status = $('#form-status');
   const submit = $('.form-submit');
-
   const endpoint = settings.contact?.appsScriptEndpoint || '';
 
   form.addEventListener('submit', e => {
     e.preventDefault();
-
     status.className = 'form-status';
     status.textContent = '';
 
     if (!form.reportValidity()) return;
-
     if (!endpoint || endpoint.includes('PASTE_DEPLOYED')) {
-      status.textContent =
-        'The enquiry form is not configured yet. Please contact us by email.';
+      status.textContent = 'The enquiry form is not configured yet. Please contact us by email or WhatsApp.';
       status.classList.add('error');
       return;
     }
 
-    const data = Object.fromEntries(
-      new FormData(form).entries()
-    );
-
-    if (data.website) {
-      status.textContent = 'Unable to submit this enquiry.';
-      status.classList.add('error');
-      return;
-    }
+    const data = Object.fromEntries(new FormData(form).entries());
+    if (data.website) return;
 
     data.consent = Boolean(form.elements.consent.checked);
     data.source = 'website';
     data.submittedAt = new Date().toISOString();
     data.parentOrigin = window.location.origin;
 
-    submit.disabled = true;
-    submit.textContent = 'Sending enquiry…';
-
     const frame = document.createElement('iframe');
-
     frame.name = `vgs-form-${Date.now()}`;
     frame.title = 'Enquiry submission';
     frame.hidden = true;
     frame.src = 'about:blank';
 
     const post = document.createElement('form');
-
     post.method = 'POST';
     post.action = endpoint;
     post.target = frame.name;
@@ -552,87 +566,43 @@ function setupForm() {
     post.hidden = true;
 
     const field = document.createElement('input');
-
     field.type = 'hidden';
     field.name = 'payload';
     field.value = JSON.stringify(data);
-
     post.appendChild(field);
 
-    let settled = false;
-    let responseTimer = null;
-    let timeout = null;
+    submit.disabled = true;
+    submit.textContent = 'Submitting…';
 
-    const cleanup = () => {
-      if (responseTimer) clearTimeout(responseTimer);
-      if (timeout) clearTimeout(timeout);
-
-      window.removeEventListener('message', receive);
-
-      post.remove();
-      frame.remove();
-
+    let sent = false;
+    const restoreButton = () => {
       submit.disabled = false;
       submit.innerHTML = 'Submit enquiry <span>→</span>';
     };
 
-    const showSuccess = reference => {
-      if (settled) return;
-
-      settled = true;
-      cleanup();
-
-      form.reset();
-
-      status.textContent = reference
-        ? `Enquiry received. Reference: ${reference}.`
-        : 'Enquiry received. We will contact you soon.';
-
-      status.classList.add('success');
-      showSuccessPopup(reference);
-    };
-
-    const showError = message => {
-      if (settled) return;
-
-      settled = true;
-      cleanup();
-
-      status.textContent = message ||
-        'We could not confirm submission. Please email us if you do not receive an acknowledgement.';
-
-      status.classList.add('error');
-    };
-
-    function receive(event) {
-      if (
-        event.source !== frame.contentWindow ||
-        event.data?.type !== 'vgs-enquiry-result'
-      ) return;
-
-      if (event.data.ok) {
-        showSuccess(event.data.inquiryId);
-      } else {
-        showError(event.data.message);
-      }
-    }
-
-    window.addEventListener('message', receive);
-
-    // Initialize the hidden iframe before submitting the form.
-    frame.addEventListener('load', function onInitialLoad() {
-      frame.removeEventListener('load', onInitialLoad);
-
+    frame.addEventListener('load', function initialLoad() {
+      frame.removeEventListener('load', initialLoad);
       document.body.appendChild(post);
-      post.submit();
 
-      // Never show success without a backend confirmation.
-      timeout = setTimeout(() => {
-        showError(
-          'We could not verify the submission response. Please check your email or contact us before submitting again.'
-        );
-      }, 30000);
-
+      try {
+        post.submit();
+        sent = true;
+        form.reset();
+        status.textContent = 'Thank you. Your enquiry form has been submitted. If you do not receive an acknowledgement email, please contact us directly.';
+        status.classList.add('success');
+        showSuccessPopup();
+      } catch (error) {
+        console.error('VedaGyanSetu enquiry submission error:', error);
+        status.textContent = 'We could not start the submission. Please contact us directly by email or WhatsApp.';
+        status.classList.add('error');
+      } finally {
+        restoreButton();
+        // Keep the hidden target alive briefly so the browser can complete the POST.
+        window.setTimeout(() => {
+          post.remove();
+          frame.remove();
+        }, 60000);
+      }
     }, { once: true });
 
     document.body.appendChild(frame);

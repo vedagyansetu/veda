@@ -11,9 +11,9 @@
     "services": true,
     "whyChooseUs": true,
     "projects": true,
-    "team": true,
+    "team": false,
     "stats": false,
-    "testimonials": false,
+    "testimonials": true,
     "process": true,
     "faq": true,
     "contact": true
