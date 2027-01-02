@@ -77,6 +77,56 @@
         "Responsible academic writing guidance"
       ],
       "slug": "similarity-and-originality-review"
+    }    ,
+    {
+      "id": "service-7",
+      "name": "Plagiarism & Similarity Check",
+      "description": "Academic similarity checking support to help researchers understand similarity reports, identify citation issues and improve originality through responsible academic writing practices.",
+      "image": "/veda/images/services/review.webp",
+      "visible": true,
+      "features": [
+        "Plagiarism and similarity report checking",
+        "Similarity report interpretation",
+        "Citation and reference verification",
+        "Guidance on improving originality",
+        "Research paper and thesis similarity review"
+      ],
+      "slug": "plagiarism-and-similarity-check"
+    },
+    {
+      "id": "service-8",
+      "name": "M.Tech Dissertation Support",
+      "description": "Technical and research-oriented assistance for M.Tech students throughout their dissertation journey, from topic development and methodology to implementation and final presentation.",
+      "image": "/veda/images/services/research-paper.webp",
+      "visible": true,
+      "features": [
+        "Research topic and problem formulation",
+        "Literature review and research gap identification",
+        "Research methodology development",
+        "Algorithm and model implementation",
+        "Experimental analysis and result visualization",
+        "Dissertation structuring and formatting",
+        "Presentation and viva preparation"
+      ],
+      "slug": "mtech-dissertation-support"
+    },
+    {
+      "id": "service-9",
+      "name": "PhD Thesis Research Support",
+      "description": "Specialized research and technical support for doctoral scholars, covering research planning, methodology development, experimentation, analysis and thesis preparation.",
+      "image": "/veda/images/services/research-code.webp",
+      "visible": true,
+      "features": [
+        "Research problem identification and gap analysis",
+        "Literature review and research planning",
+        "Methodology and framework development",
+        "Algorithm and computational implementation",
+        "Experiments, validation and result analysis",
+        "Data visualization and interpretation",
+        "Thesis structuring and formatting",
+        "Research publication preparation"
+      ],
+      "slug": "phd-thesis-research-support"
     }
   ]
 }
