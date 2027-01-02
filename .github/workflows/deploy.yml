@@ -6,14 +6,13 @@ on:
     branches:
       - main
       - staging
-
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: vedagyansetu-pages
+  group: pages-deployment
   cancel-in-progress: false
 
 jobs:
@@ -25,65 +24,40 @@ jobs:
       pages: write
       id-token: write
 
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-
     steps:
-      # Get production code
-      - name: Checkout production branch
+      - name: Checkout production
         uses: actions/checkout@v4
         with:
           ref: main
           path: production
 
-      # Get staging code
-      - name: Checkout staging branch
+      - name: Checkout staging
         uses: actions/checkout@v4
         with:
           ref: staging
           path: staging
 
-      # Configure GitHub Pages
-      - name: Configure GitHub Pages
+      - name: Configure Pages
         uses: actions/configure-pages@v5
 
-      # Build both versions into one deployment
-      - name: Prepare website
+      - name: Prepare deployment
         run: |
-          mkdir -p _site
           mkdir -p _site/preview
 
-          # Production website at the root
-          rsync -a \
-            --exclude='.git/' \
-            --exclude='.github/' \
-            production/ _site/
+          rsync -a --exclude='.git/' --exclude='.github/' production/ _site/
 
-          # Staging website under /preview/
-          rsync -a \
-            --exclude='.git/' \
-            --exclude='.github/' \
-            --exclude='CNAME' \
-            staging/ _site/preview/
+          rsync -a --exclude='.git/' --exclude='.github/' --exclude='CNAME' staging/ _site/preview/
 
-          # Prevent Jekyll processing of static website files
           touch _site/.nojekyll
 
-          # Verify both website versions exist
           test -f _site/index.html
           test -f _site/preview/index.html
 
-          echo "Production and staging files prepared."
-
-      # Upload website artifact
-      - name: Upload website
-        uses: actions/upload-pages-artifact@v4
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
         with:
           path: _site
-          include-hidden-files: true
 
-      # Deploy to GitHub Pages
-      - name: Deploy website
+      - name: Deploy Pages
         id: deployment
         uses: actions/deploy-pages@v4
