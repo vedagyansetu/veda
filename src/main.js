@@ -12,8 +12,12 @@ const esc = (v = '') =>
 
 const SITE_BASE = (() => {
   const path = window.location.pathname;
+
+  if (path.startsWith('/veda/preview/')) return '/veda/preview';
   if (path === '/veda' || path.startsWith('/veda/')) return '/veda';
+
   if (path === '/home_new' || path.startsWith('/home_new/')) return '/home_new';
+
   return '';
 })();
 
