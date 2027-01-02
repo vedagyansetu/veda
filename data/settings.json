@@ -13,7 +13,7 @@
     "projects": true,
     "team": false,
     "stats": false,
-    "testimonials": true,
+    "testimonials": false,
     "process": true,
     "faq": true,
     "contact": true

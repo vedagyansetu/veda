@@ -23,12 +23,6 @@
       "question": "How do you protect client confidentiality?",
       "answer": "We treat information shared for an enquiry as confidential and limit access to people who need it to assess or deliver the requested service. Please do not submit passwords, highly sensitive personal data or confidential datasets through the public form.",
       "visible": true
-    },
-    {
-      "id": "faq-5",
-      "question": "Are portfolio examples completed client projects?",
-      "answer": "Items labelled Demonstration Project are illustrative examples and are not represented as paid client engagements. Actual projects will be identified separately when approved for publication.",
-      "visible": true
     }
   ]
 }
